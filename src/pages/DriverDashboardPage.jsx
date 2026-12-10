@@ -207,27 +207,27 @@ export function DriverDashboardPage() {
 
       {/* Earnings & Rating KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl border border-[#BAE6FD] p-5">
+        <div className="mirror-card rounded-2xl p-5">
           <p className="text-xs font-semibold text-[#475569]">{t.dashboards.dailyEarnings}</p>
           <p className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1 flex items-center">
             <IndianRupee className="w-5 h-5 mr-0.5 text-[#EA580C]" />
             {currentDriver.dailyEarnings}
           </p>
         </div>
-        <div className="bg-white rounded-2xl border border-[#BAE6FD] p-5">
+        <div className="mirror-card rounded-2xl p-5">
           <p className="text-xs font-semibold text-[#475569]">{t.dashboards.weeklyEarnings}</p>
           <p className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1 flex items-center">
             <IndianRupee className="w-5 h-5 mr-0.5 text-[#EA580C]" />
             {currentDriver.weeklyEarnings}
           </p>
         </div>
-        <div className="bg-white rounded-2xl border border-[#BAE6FD] p-5">
+        <div className="mirror-card rounded-2xl p-5">
           <p className="text-xs font-semibold text-[#475569]">{t.dashboards.completedRides}</p>
           <p className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">
             {currentDriver.totalRides}
           </p>
         </div>
-        <div className="bg-white rounded-2xl border border-[#BAE6FD] p-5">
+        <div className="mirror-card rounded-2xl p-5">
           <p className="text-xs font-semibold text-[#475569]">{t.dashboards.customerRating}</p>
           <p className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1 flex items-center gap-1.5">
             {currentDriver.rating || 'New'}
@@ -245,7 +245,7 @@ export function DriverDashboardPage() {
               Active Assigned Rides ({myActiveRides.length})
             </h2>
             {myActiveRides.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 text-sm text-[#475569]">
+              <div className="mirror-card rounded-3xl p-6 text-sm text-[#475569]">
                 No active ride assigned right now. Accept an available request below!
               </div>
             ) : (
@@ -351,11 +351,11 @@ export function DriverDashboardPage() {
               </button>
             </div>
             {!isApproved || !currentDriver.isOnline ? (
-              <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 text-sm text-[#475569]">
+              <div className="mirror-card rounded-3xl p-6 text-sm text-[#475569]">
                 Go <strong>Online</strong> (requires Admin Approval) to accept incoming ride requests in Paderu.
               </div>
             ) : availableRequests.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 text-sm text-[#475569] space-y-3">
+              <div className="mirror-card rounded-3xl p-6 text-sm text-[#475569] space-y-3">
                 <p>
                   No pending ride requests right now. Book a new ride from the Customer flow or click <strong>+ Simulate Incoming Request</strong> above to test Accept / Reject.
                 </p>
@@ -364,7 +364,7 @@ export function DriverDashboardPage() {
               availableRequests.map((req) => (
                 <div
                   key={req.id}
-                  className="bg-white rounded-3xl border border-[#BAE6FD] p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="mirror-card rounded-3xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1 text-sm">
                     <div className="flex flex-wrap items-center gap-2">
@@ -419,7 +419,7 @@ export function DriverDashboardPage() {
         {/* Right: Route & Location Tracker, Weekly Earnings & History */}
         <div className="lg:col-span-5 space-y-6">
           {/* Driver Location & Route Map Card */}
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-5 shadow-sm space-y-3">
+          <div className="mirror-card rounded-3xl p-5 shadow-sm space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-lg font-bold text-[#0F172A] flex items-center gap-2">
@@ -487,7 +487,7 @@ export function DriverDashboardPage() {
             )}
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm space-y-4">
+          <div className="mirror-card rounded-3xl p-6 shadow-sm space-y-4">
             <h2 className="font-display text-lg font-bold text-[#0F172A]">
               Weekly Earnings Overview
             </h2>
@@ -508,7 +508,7 @@ export function DriverDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm space-y-3">
+          <div className="mirror-card rounded-3xl p-6 shadow-sm space-y-3">
             <h2 className="font-display text-lg font-bold text-[#0F172A]">
               Driver Ride History
             </h2>

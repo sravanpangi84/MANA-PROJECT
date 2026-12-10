@@ -17,7 +17,7 @@ export function CustomerLoginPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-12 sm:py-16">
-      <div className="bg-white rounded-3xl border border-[#BAE6FD] shadow-sm p-6 sm:p-8 space-y-6">
+      <div className="mirror-card rounded-3xl shadow-sm p-6 sm:p-8 space-y-6">
         <div className="space-y-2 text-center">
           <div className="w-12 h-12 rounded-2xl bg-[#0F172A] text-[#FBBF24] flex items-center justify-center mx-auto">
             <UserCheck className="w-6 h-6" />

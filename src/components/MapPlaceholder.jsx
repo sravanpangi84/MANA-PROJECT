@@ -28,7 +28,7 @@ export function MapPlaceholder({
   const midY = pickup && drop ? Math.min(pickup.y, drop.y) - 8 : 40;
 
   return (
-    <div className="bg-white rounded-3xl border border-sky-200 shadow-sm overflow-hidden">
+    <div className="mirror-card rounded-3xl">
       {/* Top Map Header Bar */}
       <div className="bg-[#0F172A] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">

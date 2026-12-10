@@ -139,7 +139,7 @@ export function AdminDashboardPage() {
           { label: 'Completed Rides', value: completedRides.length, accent: 'text-sky-700' },
           { label: 'Cancelled Rides', value: cancelledRides.length, accent: 'text-rose-600' },
         ].map((kpi) => (
-          <div key={kpi.label} className="bg-white rounded-2xl border border-[#BAE6FD] p-4 shadow-sm">
+          <div key={kpi.label} className="mirror-card rounded-2xl p-4 shadow-sm">
             <p className="text-[11px] font-bold uppercase text-[#475569]">{kpi.label}</p>
             <p className={`text-2xl font-extrabold mt-1 ${kpi.accent}`}>{kpi.value}</p>
           </div>
@@ -171,7 +171,7 @@ export function AdminDashboardPage() {
       {/* TAB 1: OVERVIEW & REVENUE */}
       {activeTab === 'overview' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#BAE6FD] p-6 space-y-4">
+          <div className="lg:col-span-7 mirror-card rounded-3xl p-6 space-y-4">
             <h2 className="font-display text-xl font-bold text-[#0F172A]">
               Revenue Reports (Sample Completed Rides)
             </h2>
@@ -218,7 +218,7 @@ export function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-3xl border border-[#BAE6FD] p-6 space-y-4">
+          <div className="lg:col-span-5 mirror-card rounded-3xl p-6 space-y-4">
             <h2 className="font-display text-xl font-bold text-[#0F172A]">
               Action Queue
             </h2>
@@ -259,7 +259,7 @@ export function AdminDashboardPage() {
 
       {/* TAB 2: DRIVER VERIFICATION & MANAGEMENT */}
       {activeTab === 'drivers' && (
-        <div className="bg-white rounded-3xl border border-[#BAE6FD] overflow-hidden">
+        <div className="mirror-card rounded-3xl overflow-hidden">
           <div className="p-5 border-b border-[#BAE6FD]">
             <h2 className="font-display text-xl font-bold text-[#0F172A]">
               Driver Verification &amp; Fleet Management
@@ -331,7 +331,7 @@ export function AdminDashboardPage() {
 
       {/* TAB 3: CUSTOMERS */}
       {activeTab === 'customers' && (
-        <div className="bg-white rounded-3xl border border-[#BAE6FD] overflow-hidden">
+        <div className="mirror-card rounded-3xl overflow-hidden">
           <div className="p-5 border-b border-[#BAE6FD]">
             <h2 className="font-display text-xl font-bold text-[#0F172A]">
               Customer Management
@@ -369,7 +369,7 @@ export function AdminDashboardPage() {
       {/* TAB 4: VILLAGE & ROUTE MANAGEMENT */}
       {activeTab === 'villages' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#BAE6FD] p-6 space-y-4">
+          <div className="lg:col-span-7 mirror-card rounded-3xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-xl font-bold text-[#0F172A]">
                 Village Management (Paderu Zone)
@@ -434,7 +434,7 @@ export function AdminDashboardPage() {
           </div>
 
           {/* Route Management */}
-          <div className="lg:col-span-5 bg-white rounded-3xl border border-[#BAE6FD] p-6 space-y-4">
+          <div className="lg:col-span-5 mirror-card rounded-3xl p-6 space-y-4">
             <h2 className="font-display text-xl font-bold text-[#0F172A] flex items-center gap-2">
               <Route className="w-5 h-5 text-[#EA580C]" />
               Route Management
@@ -472,7 +472,7 @@ export function AdminDashboardPage() {
 
       {/* TAB 5: FARE CONFIGURATION */}
       {activeTab === 'fares' && (
-        <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 max-w-2xl space-y-5">
+        <div className="mirror-card rounded-3xl p-6 max-w-2xl space-y-5">
           <div>
             <h2 className="font-display text-xl font-bold text-[#0F172A]">
               Fare Configuration (Live Updates Booking Estimates)
@@ -512,7 +512,7 @@ export function AdminDashboardPage() {
 
       {/* TAB 6: RIDE MONITORING */}
       {activeTab === 'rides' && (
-        <div className="bg-white rounded-3xl border border-[#BAE6FD] overflow-hidden">
+        <div className="mirror-card rounded-3xl overflow-hidden">
           <div className="p-5 border-b border-[#BAE6FD]">
             <h2 className="font-display text-xl font-bold text-[#0F172A]">
               Ride Monitoring
@@ -564,7 +564,7 @@ export function AdminDashboardPage() {
 
       {/* TAB 7: COMPLAINTS MANAGEMENT */}
       {activeTab === 'complaints' && (
-        <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 space-y-4">
+        <div className="mirror-card rounded-3xl p-6 space-y-4">
           <h2 className="font-display text-xl font-bold text-[#0F172A]">
             Complaints &amp; Safety Reports
           </h2>
@@ -601,7 +601,7 @@ export function AdminDashboardPage() {
 
       {/* TAB 8: PLATFORM SETTINGS */}
       {activeTab === 'settings' && (
-        <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 max-w-2xl space-y-5">
+        <div className="mirror-card rounded-3xl p-6 max-w-2xl space-y-5">
           <h2 className="font-display text-xl font-bold text-[#0F172A] flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#EA580C]" />
             Platform Settings &amp; Backend Integration Readiness

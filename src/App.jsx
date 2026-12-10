@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
+import starryRideBg from './assets/starry-ride-bg.jpg';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { SOSModal } from './components/SOSModal';
+import { SiteAnimations } from './components/SiteAnimations';
 
 import { HomePage } from './pages/HomePage';
 import { CustomerLoginPage } from './pages/CustomerLoginPage';
@@ -25,7 +27,11 @@ import { SupportPage } from './pages/SupportPage';
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.__manaLenis) {
+      window.__manaLenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, [pathname]);
   return null;
 }
@@ -34,13 +40,27 @@ function AppShell() {
   const { uiTheme } = useApp();
 
   const bgClasses = {
+    'starry-ride': 'bg-[#081024]',
+    'forest-ride': 'bg-gradient-to-b from-[#E0F2FE] via-[#F0F9FF] to-[#DBEAFE]',
     'light-blue': 'bg-gradient-to-b from-[#E0F2FE] via-[#F0F9FF] to-[#DBEAFE]',
-    'soft-sky': 'bg-[#EFF6FF]',
     'deep-navy': 'bg-gradient-to-b from-[#F1F5F9] via-[#E2E8F0] to-[#DBEAFE]',
   };
 
   return (
-    <div className={`min-h-screen flex flex-col text-[#0F172A] transition-colors duration-300 ${bgClasses[uiTheme] || bgClasses['light-blue']}`}>
+    <div className={`relative min-h-screen flex flex-col text-[#0F172A] transition-colors duration-300 ${bgClasses[uiTheme] || bgClasses['starry-ride']}`}>
+      {uiTheme === 'starry-ride' && (
+        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+          <img
+            src={starryRideBg}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover object-center opacity-40 animate-ride-cruise"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#DBEAFE]/65 via-[#E0F2FE]/72 to-[#EFF6FF]/78 backdrop-blur-[1px]" />
+        </div>
+      )}
+      <div className="relative z-10 min-h-screen flex flex-col">
+      <SiteAnimations />
       <Navbar />
       <main className="flex-1">
         <Routes>
@@ -65,6 +85,7 @@ function AppShell() {
       </main>
       <Footer />
       <SOSModal />
+      </div>
     </div>
   );
 }

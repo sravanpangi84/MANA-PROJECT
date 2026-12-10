@@ -23,7 +23,7 @@ export function CustomerRegisterPage() {
 
   return (
     <div className="max-w-lg mx-auto px-4 py-12 sm:py-16">
-      <div className="bg-white rounded-3xl border border-[#BAE6FD] shadow-sm p-6 sm:p-8 space-y-6">
+      <div className="mirror-card rounded-3xl shadow-sm p-6 sm:p-8 space-y-6">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-2xl bg-[#FBBF24] text-[#0F172A] flex items-center justify-center mx-auto">
             <UserPlus className="w-6 h-6" />

@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bike,
   Menu,
-  MapPin,
   ShieldAlert,
   UserCheck,
   X,
@@ -14,10 +13,11 @@ import { BrandLogo } from './BrandLogo';
 import { UnifiedPortalBar } from './UnifiedPortalBar';
 import { useApp } from '../context/AppContext';
 import { LANGUAGES } from '../data/translations';
-import riderLogo from '../assets/mana-ride-logo.jpg';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
   const {
     currentCustomer,
     currentDriver,
@@ -33,76 +33,38 @@ export function Navbar() {
   } = useApp();
   const navigate = useNavigate();
 
-  const navLinkClass = ({ isActive }) =>
-    `px-2.5 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap transition ${
+  const navLinkClass = ({ isActive }) => {
+    if (isHome) {
+      return `px-2.5 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap transition ${
+        isActive
+          ? 'bg-[#F97316] text-white shadow-sm'
+          : 'text-sky-100/90 hover:bg-white/10 hover:text-white'
+      }`;
+    }
+    return `px-2.5 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap transition ${
       isActive
         ? 'bg-[#0F172A] text-amber-300 shadow-sm'
         : 'text-[#0F172A] hover:bg-sky-200/70 hover:text-[#0284C7]'
     }`;
+  };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#E0F2FE]/90 backdrop-blur-md border-b border-[#BAE6FD]">
-      {/* Upper Scrolling Ticker Bar: spans cleanly from MANA RIDE (left) to Admin (right) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-        <div className="flex items-center gap-2.5">
-          <div className="marquee-wrapper flex-1 min-w-0 bg-[#0F172A] text-slate-100 border border-sky-400/40 rounded-full shadow-sm overflow-hidden py-1 text-xs font-medium">
-            <div className="animate-marquee items-center gap-10 whitespace-nowrap">
-              {[0, 1].map((dup) => (
-                <div key={dup} className="inline-flex items-center gap-6 px-4">
-                  <span className="inline-flex items-center gap-2 font-bold text-amber-300">
-                    <img
-                      src={riderLogo}
-                      alt=""
-                      className="w-4.5 h-4.5 rounded-md object-cover ring-1 ring-amber-400/60"
-                    />
-                    <span>MANA RIDE</span>
-                    <span className="text-sky-400">•</span>
-                    <span>{t.brandTagline}</span>
-                  </span>
-                  <span className="text-slate-200">{t.tickerDesc}</span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-800 border border-sky-400/40 text-sky-200 font-semibold">
-                    <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                    {t.brandDistrict}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Language Switcher: English | Telugu | Hindi */}
-          <div
-            className="shrink-0 inline-flex items-center bg-white/95 border border-sky-200 rounded-full p-0.5 shadow-xs gap-0.5"
-            role="group"
-            aria-label="Language switcher"
-          >
-            {LANGUAGES.map((lang) => (
-              <button
-                key={lang.code}
-                type="button"
-                onClick={() => setLanguage(lang.code)}
-                title={lang.fullName}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${
-                  language === lang.code
-                    ? 'bg-[#EA580C] text-white shadow-xs'
-                    : 'text-[#0F172A] hover:bg-sky-100'
-                }`}
-              >
-                {lang.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 py-2.5 gap-3">
+    <header
+      className={`${
+        isHome
+          ? 'fixed top-0 left-0 right-0 z-50 bg-[#060d1f]/55 backdrop-blur-xl border-b border-white/15 shadow-lg'
+          : 'sticky top-0 z-40 bg-[#E0F2FE]/90 backdrop-blur-md border-b border-[#BAE6FD]'
+      } transition-colors duration-300`}
+    >
+      <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 xl:px-10">
+        <div className="flex items-center justify-between min-h-[60px] sm:min-h-[70px] py-2 gap-2 sm:gap-3">
           {/* Brand */}
-          <Link to="/" className="shrink-0" onClick={() => setMobileOpen(false)}>
-            <BrandLogo size="md" showTagline />
+          <Link to="/" className="shrink-0 min-w-0" onClick={() => setMobileOpen(false)}>
+            <BrandLogo variant={isHome ? 'light' : 'dark'} size="md" showTagline />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+          <nav className="hidden xl:flex items-center gap-1" aria-label="Primary">
             <NavLink to="/" end className={navLinkClass}>
               {t.nav.home}
             </NavLink>
@@ -123,32 +85,100 @@ export function Navbar() {
             </NavLink>
           </nav>
 
-          {/* Desktop Role Actions: 3-in-1 Unified Dashboard Switcher */}
-          <div className="hidden lg:flex items-center gap-2.5">
+          {/* Desktop Role Actions: Language Switcher + SOS + 3-in-1 Portal Switcher */}
+          <div className="hidden xl:flex items-center gap-2 shrink-0">
+            <div
+              className={`shrink-0 inline-flex items-center rounded-full p-0.5 shadow-xs gap-0.5 ${
+                isHome
+                  ? 'bg-white/10 border border-white/20 backdrop-blur-md'
+                  : 'bg-white/95 border border-sky-200'
+              }`}
+              role="group"
+              aria-label="Language switcher"
+            >
+              {LANGUAGES.map((lang) => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  onClick={() => setLanguage(lang.code)}
+                  title={lang.fullName}
+                  className={`px-2 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${
+                    language === lang.code
+                      ? 'bg-[#EA580C] text-white shadow-xs'
+                      : isHome
+                        ? 'text-sky-100 hover:bg-white/15'
+                        : 'text-[#0F172A] hover:bg-sky-100'
+                  }`}
+                >
+                  {lang.label}
+                </button>
+              ))}
+            </div>
+
             <button
               onClick={() => setSosOpen(true)}
-              className="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+              className={`px-3 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                isHome
+                  ? 'bg-rose-500/20 text-rose-200 border-rose-400/35 hover:bg-rose-500/35'
+                  : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+              }`}
               title="Emergency SOS"
             >
               <ShieldAlert className="w-4 h-4" />
               {t.nav.sos}
             </button>
 
-            <UnifiedPortalBar compact />
+            <UnifiedPortalBar compact darkGlass={isHome} />
           </div>
 
-          {/* Mobile Buttons */}
-          <div className="flex lg:hidden items-center gap-2">
+          {/* Mobile & Tablet Inline Language Switcher + Action Buttons */}
+          <div className="flex xl:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+            <div
+              className={`inline-flex items-center rounded-full p-0.5 shadow-xs gap-0.5 ${
+                isHome
+                  ? 'bg-white/10 border border-white/20 backdrop-blur-md'
+                  : 'bg-white/95 border border-sky-200'
+              }`}
+              role="group"
+              aria-label="Language switcher"
+            >
+              {LANGUAGES.map((lang) => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  onClick={() => setLanguage(lang.code)}
+                  title={lang.fullName}
+                  className={`px-1.5 sm:px-2 py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition cursor-pointer ${
+                    language === lang.code
+                      ? 'bg-[#EA580C] text-white shadow-xs'
+                      : isHome
+                        ? 'text-sky-100 hover:bg-white/15'
+                        : 'text-[#0F172A] hover:bg-sky-100'
+                  }`}
+                >
+                  {lang.label}
+                </button>
+              ))}
+            </div>
+
             <button
               onClick={() => setSosOpen(true)}
-              className="p-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200"
+              className={`p-2 rounded-xl border transition cursor-pointer ${
+                isHome
+                  ? 'bg-rose-500/20 text-rose-200 border-rose-400/35'
+                  : 'bg-rose-50 text-rose-600 border-rose-200'
+              }`}
               aria-label="Emergency SOS"
             >
               <ShieldAlert className="w-5 h-5" />
             </button>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 rounded-xl bg-[#0F172A] text-white"
+              className={`p-2 rounded-xl border transition cursor-pointer ${
+                isHome
+                  ? 'bg-white/10 text-white border-white/20 backdrop-blur-md'
+                  : 'bg-[#0F172A] text-white border-[#0F172A]'
+              }`}
               aria-label="Toggle Menu"
               aria-expanded={mobileOpen}
             >
@@ -158,9 +188,15 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E8E2D2] px-4 py-4 space-y-3 shadow-xl">
+        <div
+          className={`xl:hidden px-4 py-4 space-y-3 shadow-2xl border-t max-h-[80dvh] overflow-y-auto ${
+            isHome
+              ? 'bg-[#060d1f]/95 backdrop-blur-xl border-white/15 text-white'
+              : 'bg-white border-[#E8E2D2] text-[#0F172A]'
+          }`}
+        >
           <div className="grid grid-cols-2 gap-2">
             <NavLink to="/" end className={navLinkClass} onClick={() => setMobileOpen(false)}>
               {t.nav.home}
@@ -182,14 +218,18 @@ export function Navbar() {
             </NavLink>
           </div>
 
-          <div className="border-t border-sky-200 pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div
+            className={`border-t pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 ${
+              isHome ? 'border-white/15' : 'border-sky-200'
+            }`}
+          >
             <button
               onClick={() => {
                 if (!currentCustomer) loginCustomer('cust-101');
                 setMobileOpen(false);
                 navigate('/customer/dashboard');
               }}
-              className="w-full py-2.5 px-3 rounded-xl bg-sky-100 text-[#0F172A] text-sm font-bold flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-3 rounded-xl bg-sky-100 text-[#0F172A] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
               <UserCheck className="w-4 h-4 text-[#0284C7]" />
               {t.portal.customerDash}
@@ -200,9 +240,9 @@ export function Navbar() {
                 setMobileOpen(false);
                 navigate('/driver/dashboard');
               }}
-              className="w-full py-2.5 px-3 rounded-xl bg-[#0F172A] text-white text-sm font-bold flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-3 rounded-xl bg-[#F97316] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Bike className="w-4 h-4 text-amber-400" />
+              <Bike className="w-4 h-4 text-amber-200" />
               {t.portal.driverDash}
             </button>
             <button
@@ -211,7 +251,11 @@ export function Navbar() {
                 setMobileOpen(false);
                 navigate('/admin/dashboard');
               }}
-              className="w-full py-2.5 px-3 rounded-xl border border-slate-300 text-[#0F172A] text-sm font-bold flex items-center justify-center gap-2"
+              className={`w-full py-2.5 px-3 rounded-xl border text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${
+                isHome
+                  ? 'border-white/25 bg-white/10 text-white'
+                  : 'border-slate-300 text-[#0F172A]'
+              }`}
             >
               <ShieldCheck className="w-4 h-4 text-[#EA580C]" />
               {t.portal.adminDash}
@@ -223,7 +267,9 @@ export function Navbar() {
               resetDemoData();
               setMobileOpen(false);
             }}
-            className="w-full py-2 text-xs text-slate-600 hover:text-[#0F172A] flex items-center justify-center gap-1"
+            className={`w-full py-2 text-xs flex items-center justify-center gap-1 cursor-pointer ${
+              isHome ? 'text-sky-200 hover:text-white' : 'text-slate-600 hover:text-[#0F172A]'
+            }`}
           >
             <RotateCcw className="w-3.5 h-3.5" />
             {t.nav.resetDemo}

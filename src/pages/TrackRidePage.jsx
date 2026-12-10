@@ -118,7 +118,7 @@ export function TrackRidePage() {
         {/* Left: Status, Driver Info, Actions */}
         <div className="lg:col-span-5 space-y-5">
           {/* Status Card */}
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm space-y-5">
+          <div className="mirror-card rounded-3xl p-6 shadow-sm space-y-5">
             <div className="flex items-center justify-between">
               <StatusBadge status={ride.status} />
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F172A] bg-[#F8FAFC] px-3 py-1 rounded-lg border border-[#BAE6FD]">
@@ -175,7 +175,7 @@ export function TrackRidePage() {
           </div>
 
           {/* Driver & Vehicle Info */}
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm space-y-4">
+          <div className="mirror-card rounded-3xl p-6 shadow-sm space-y-4">
             <h2 className="font-display text-lg font-bold text-[#0F172A]">
               Driver &amp; Vehicle Details
             </h2>
@@ -206,7 +206,7 @@ export function TrackRidePage() {
           </div>
 
           {/* Safety Actions */}
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-5 shadow-sm space-y-3">
+          <div className="mirror-card rounded-3xl p-5 shadow-sm space-y-3">
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 onClick={() => setSosOpen(true)}

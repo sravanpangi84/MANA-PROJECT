@@ -79,7 +79,7 @@ export function BookRidePage() {
         {/* Booking Form */}
         <form
           onSubmit={handleContinue}
-          className="lg:col-span-5 bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm space-y-5"
+          className="lg:col-span-5 mirror-card rounded-3xl p-6 shadow-sm space-y-5"
         >
           {/* Pickup Village + Location */}
           <div className="space-y-2.5">

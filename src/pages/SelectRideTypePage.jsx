@@ -85,7 +85,7 @@ export function SelectRideTypePage() {
       </div>
 
       {/* Route Summary Banner */}
-      <div className="bg-white rounded-3xl border border-[#BAE6FD] p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div className="mirror-card rounded-3xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <p className="text-xs font-bold text-[#475569] uppercase">Selected Journey</p>
           <p className="text-sm sm:text-base font-bold text-[#0F172A]">

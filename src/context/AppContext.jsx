@@ -152,7 +152,7 @@ function loadInitialState() {
 export function AppProvider({ children }) {
   const [state, setState] = useState(loadInitialState);
   const [sosOpen, setSosOpen] = useState(false);
-  const [uiTheme, setUiTheme] = useState('light-blue'); // 'light-blue' | 'soft-sky' | 'deep-navy'
+  const [uiTheme, setUiTheme] = useState('starry-ride'); // 'starry-ride' | 'forest-ride' | 'light-blue' | 'deep-navy'
   const [language, setLanguageState] = useState(() => {
     try {
       const saved = localStorage.getItem(LANG_KEY);

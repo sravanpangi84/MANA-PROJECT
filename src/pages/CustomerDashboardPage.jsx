@@ -95,17 +95,17 @@ export function CustomerDashboardPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl border border-[#BAE6FD] p-5">
+        <div className="mirror-card rounded-2xl p-5">
           <p className="text-xs font-semibold text-[#475569]">Active / Scheduled Rides</p>
           <p className="text-3xl font-extrabold text-[#0F172A] mt-1">{activeRides.length}</p>
         </div>
-        <div className="bg-white rounded-2xl border border-[#BAE6FD] p-5">
+        <div className="mirror-card rounded-2xl p-5">
           <p className="text-xs font-semibold text-[#475569]">Total Completed Trips</p>
           <p className="text-3xl font-extrabold text-[#EA580C] mt-1">
             {currentCustomer.totalRides}
           </p>
         </div>
-        <div className="bg-white rounded-2xl border border-[#BAE6FD] p-5">
+        <div className="mirror-card rounded-2xl p-5">
           <p className="text-xs font-semibold text-[#475569]">Member Since</p>
           <p className="text-xl font-bold text-[#0F172A] mt-2 flex items-center gap-2">
             <User className="w-5 h-5 text-[#0284C7]" />
@@ -120,7 +120,7 @@ export function CustomerDashboardPage() {
           {t.dashboards.activeScheduled}
         </h2>
         {activeRides.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-8 text-center text-sm text-[#475569]">
+          <div className="mirror-card rounded-3xl p-8 text-center text-sm text-[#475569]">
             You have no active rides right now.{' '}
             <Link to="/book" className="font-bold text-[#0F172A] underline">
               Book a ride in Paderu
@@ -132,7 +132,7 @@ export function CustomerDashboardPage() {
             {activeRides.map((ride) => (
               <div
                 key={ride.id}
-                className="bg-white rounded-3xl border border-[#BAE6FD] p-5 shadow-sm space-y-4"
+                className="mirror-card rounded-3xl p-5 shadow-sm space-y-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold text-[#475569]">{ride.id}</span>
@@ -191,7 +191,7 @@ export function CustomerDashboardPage() {
       {/* Booking History */}
       <section className="space-y-4">
         <h2 className="font-display text-xl font-bold text-[#0F172A]">{t.dashboards.bookingHistory}</h2>
-        <div className="bg-white rounded-3xl border border-[#BAE6FD] overflow-hidden">
+        <div className="mirror-card rounded-3xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="bg-[#F8FAFC] border-b border-[#BAE6FD] text-xs uppercase text-[#475569]">

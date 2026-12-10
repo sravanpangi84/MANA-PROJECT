@@ -35,7 +35,7 @@ export function BookingConfirmationPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <div className="bg-white rounded-3xl border border-[#BAE6FD] shadow-sm overflow-hidden">
+      <div className="mirror-card rounded-3xl shadow-sm overflow-hidden">
         {/* Success Header */}
         <div className="bg-gradient-to-r from-[#0F172A] to-[#0284C7] text-white p-6 sm:p-8 text-center space-y-3">
           <div className="w-16 h-16 rounded-full bg-[#FBBF24] text-[#0F172A] flex items-center justify-center mx-auto shadow-lg">

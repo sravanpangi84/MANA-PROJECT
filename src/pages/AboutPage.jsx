@@ -42,7 +42,7 @@ export function AboutPage() {
           return (
             <div
               key={card.title}
-              className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm space-y-3"
+              className="mirror-card rounded-3xl p-6 shadow-sm space-y-3"
             >
               <div className="w-12 h-12 rounded-2xl bg-[#E0F2FE] text-[#0F172A] flex items-center justify-center">
                 <Icon className="w-6 h-6 text-[#EA580C]" />
@@ -57,7 +57,7 @@ export function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-white rounded-3xl border border-[#BAE6FD] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <section className="mirror-card rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1">
           <p className="text-xs font-bold uppercase text-[#EA580C] flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4" />

@@ -19,11 +19,16 @@
 }
 
 @layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #E0F2FE;
     color: #0F172A;
-    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -172,6 +177,35 @@
   animation: parallaxScroll 4.5s linear infinite;
 }
 
+@keyframes rideCruiseZoom {
+  0%, 100% {
+    transform: scale(1.02) translate3d(0px, 0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.07) translate3d(-6px, -4px, 0px) rotate(-0.35deg);
+  }
+  50% {
+    transform: scale(1.11) translate3d(4px, -7px, 0px) rotate(0.3deg);
+  }
+  75% {
+    transform: scale(1.06) translate3d(-4px, -3px, 0px) rotate(-0.25deg);
+  }
+}
+
+.animate-ride-cruise {
+  animation: rideCruiseZoom 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes sunlightShimmer {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.55; }
+}
+
+.animate-sun-shimmer {
+  animation: sunlightShimmer 4s ease-in-out infinite;
+}
+
 @keyframes marqueeTicker {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -185,6 +219,162 @@
 
 .marquee-wrapper:hover .animate-marquee {
   animation-play-state: paused;
+}
+
+/* Mirror / Frosted Glass Card Surface with reflective sheen */
+.mirror-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(224, 242, 254, 0.46) 48%,
+    rgba(255, 255, 255, 0.66) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 32px -10px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(2, 132, 199, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.mirror-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 48%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.65s ease;
+}
+
+.mirror-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow:
+    0 18px 38px -10px rgba(2, 132, 199, 0.24),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+.mirror-card:hover::before {
+  left: 130%;
+}
+
+.mirror-chip {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(224, 242, 254, 0.52) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Luxury Editorial Serif Font (Video-inspired headline contrast) */
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+@keyframes petalSwirl {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--sx, -140px), var(--sy, 80px), 0) scale(0.35) rotate(0deg);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ex, 220px), var(--ey, -150px), 0) scale(1.25) rotate(var(--rot, 240deg));
+  }
+}
+
+.animate-petal-swirl {
+  animation: petalSwirl 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(14px, -18px, 0px) rotate(22deg);
+    opacity: 0.72;
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 6.5s ease-in-out infinite;
+}
+
+@keyframes heroReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ribbonSwoosh {
+  0% {
+    stroke-dashoffset: 900;
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+}
+
+.animate-ribbon-swoosh {
+  stroke-dasharray: 900;
+  animation: ribbonSwoosh 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes storyFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+    filter: blur(0px);
+  }
+}
+
+.story-panel-animate {
+  animation: storyFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Slate-blue & orange custom scrollbar */

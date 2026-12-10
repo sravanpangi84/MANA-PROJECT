@@ -61,7 +61,7 @@ export function SupportPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 space-y-4">
+          <div className="mirror-card rounded-3xl p-6 space-y-4">
             <h3 className="font-display text-lg font-bold text-[#0F172A] flex items-center gap-2">
               <HelpCircle className="w-5 h-5 text-[#EA580C]" />
               Quick FAQs
@@ -90,7 +90,7 @@ export function SupportPage() {
         </div>
 
         {/* Support Message Form */}
-        <div className="lg:col-span-7 bg-white rounded-3xl border border-[#BAE6FD] p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="lg:col-span-7 mirror-card rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
           <h2 className="font-display text-2xl font-bold text-[#0F172A]">
             Send a Message to Support
           </h2>

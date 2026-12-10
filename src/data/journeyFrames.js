@@ -1,0 +1,123 @@
+import boy01Walk from '../assets/frames/boy-01-walk.jpg';
+import boy02Mount from '../assets/frames/boy-02-mount.jpg';
+import boy03Launch from '../assets/frames/boy-03-launch.jpg';
+import frame01 from '../assets/frames/frame-01.jpg';
+import frame02 from '../assets/frames/frame-02.jpg';
+import frame03 from '../assets/frames/frame-03.jpg';
+import frame04 from '../assets/frames/frame-04.jpg';
+import frame05 from '../assets/frames/frame-05.jpg';
+import frame07 from '../assets/frames/frame-07.jpg';
+import frame08 from '../assets/frames/frame-08.jpg';
+
+export const PADERU_JOURNEY_FRAMES = [
+  {
+    src: boy01Walk,
+    chapter: '01',
+    location: 'Paderu Morning Walk',
+    km: '0.0 km',
+    tag: 'Act 1 • The Walk',
+    title: 'Approaching the Bike at Dawn',
+    desc: 'Early morning mist drifts over Paderu Town as the rider walks toward his bike, helmet in hand.',
+    villageId: 'v-1',
+    panX: 14,
+  },
+  {
+    src: boy02Mount,
+    chapter: '02',
+    location: 'Mounting the Bike',
+    km: '0.0 km',
+    tag: 'Act 2 • Mounting Up',
+    title: 'Swinging Over & Helmet On',
+    desc: 'Gripping the handlebars, locking in the burnt-orange safety helmet, and settling into the seat.',
+    villageId: 'v-1',
+    panX: -8,
+  },
+  {
+    src: frame01,
+    chapter: '03',
+    location: 'Seated & Engine Start',
+    km: '0.1 km',
+    tag: 'Act 3 • Ignition',
+    title: '4-Digit OTP Verified & Headlight Lit',
+    desc: 'Seated squarely on the bike, warm amber beam pierces the morning fog ready for departure.',
+    villageId: 'v-1',
+    panX: 6,
+  },
+  {
+    src: boy03Launch,
+    chapter: '04',
+    location: 'Paderu Town Departure',
+    km: '0.6 km',
+    tag: 'Act 4 • Roll Out',
+    title: 'Pulling Away Onto the Ghat Highway',
+    desc: 'Rear tire spins across wet blacktop as the ride launches smoothly out of Paderu Town.',
+    villageId: 'v-2',
+    panX: -12,
+  },
+  {
+    src: frame02,
+    chapter: '05',
+    location: 'Coffee Valley Highway',
+    km: '1.8 km',
+    tag: 'Act 5 • Cruise',
+    title: 'Silver Oak & Coffee Shade Roads',
+    desc: 'Cruising past shade-grown coffee plantations lining smooth winding Eastern Ghats asphalt.',
+    villageId: 'v-2',
+    panX: 12,
+  },
+  {
+    src: frame03,
+    chapter: '06',
+    location: 'Sundruputtu & PMRS',
+    km: '3.2 km',
+    tag: 'Act 6 • Ghat Lean',
+    title: 'Carving Sundruputtu Hairpins',
+    desc: 'Leaning smoothly into misty valley curves connecting Sundruputtu, Lochaliputtu & Patha Paderu.',
+    villageId: 'v-12',
+    panX: -14,
+  },
+  {
+    src: frame04,
+    chapter: '07',
+    location: 'Kothapalli Waterfalls',
+    km: '4.6 km',
+    tag: 'Act 7 • Valley Speed',
+    title: 'Beside Cascading Forest Falls',
+    desc: 'Sunbeams slice emerald tree cover right beside the cascading Kothapalli Waterfalls route.',
+    villageId: 'v-9',
+    panX: 10,
+  },
+  {
+    src: frame05,
+    chapter: '08',
+    location: 'Modapalli & Kumarputtu',
+    km: '5.8 km',
+    tag: 'Act 8 • Share Ride',
+    title: 'Golden Sunset Ride Together',
+    desc: 'Passenger seated safely with helmet on along rural terraced farms across Nakkalaputtu & Kumarputtu.',
+    villageId: 'v-3',
+    panX: -10,
+  },
+  {
+    src: frame07,
+    chapter: '09',
+    location: 'Vanjangi Cloud Ridge',
+    km: '7.0 km',
+    tag: 'Act 9 • Skyward',
+    title: 'Riding Above the Sea of Clouds',
+    desc: 'Climbing high above silver-blue mist under a crystal-clear Milky Way night sky.',
+    villageId: 'v-4',
+    panX: 8,
+  },
+  {
+    src: frame08,
+    chapter: '10',
+    location: 'Vanjangi Starry Peaks',
+    km: '7.5 km',
+    tag: 'Act 10 • Arrival',
+    title: 'Touchdown at Vanjangi Viewpoint',
+    desc: 'Parked safely at the summit overlook — transparent ₹68 upfront fare and complete peace of mind.',
+    villageId: 'v-4',
+    panX: 0,
+  },
+];

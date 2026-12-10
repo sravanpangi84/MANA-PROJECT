@@ -7,7 +7,7 @@ import { useApp } from '../context/AppContext';
  * Unified 3-in-1 Portal Switcher connecting Customer, Driver, and Admin
  * dashboards inside a single seamless website experience.
  */
-export function UnifiedPortalBar({ compact = false }) {
+export function UnifiedPortalBar({ compact = false, darkGlass = false }) {
   const {
     currentCustomer,
     currentDriver,
@@ -54,13 +54,21 @@ export function UnifiedPortalBar({ compact = false }) {
 
   if (compact) {
     return (
-      <div className="inline-flex items-center bg-white/90 p-1 rounded-2xl border border-sky-200 gap-1 shadow-xs">
+      <div
+        className={`inline-flex items-center p-1 rounded-2xl gap-1 shadow-xs ${
+          darkGlass
+            ? 'bg-white/10 border border-white/20 backdrop-blur-md'
+            : 'bg-white/90 border border-sky-200'
+        }`}
+      >
         <button
           onClick={goCustomer}
           className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
             isCustomer
               ? 'bg-[#0284C7] text-white shadow-sm'
-              : 'text-[#0F172A] hover:bg-sky-50'
+              : darkGlass
+                ? 'text-sky-100 hover:bg-white/15 hover:text-white'
+                : 'text-[#0F172A] hover:bg-sky-50'
           }`}
         >
           <UserCheck className="w-3.5 h-3.5" />
@@ -71,7 +79,9 @@ export function UnifiedPortalBar({ compact = false }) {
           className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
             isDriver
               ? 'bg-[#0284C7] text-white shadow-sm'
-              : 'text-[#0F172A] hover:bg-sky-50'
+              : darkGlass
+                ? 'text-sky-100 hover:bg-white/15 hover:text-white'
+                : 'text-[#0F172A] hover:bg-sky-50'
           }`}
         >
           <Bike className="w-3.5 h-3.5" />
@@ -87,7 +97,9 @@ export function UnifiedPortalBar({ compact = false }) {
           className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
             isAdmin
               ? 'bg-[#0284C7] text-white shadow-sm'
-              : 'text-[#0F172A] hover:bg-sky-50'
+              : darkGlass
+                ? 'text-sky-100 hover:bg-white/15 hover:text-white'
+                : 'text-[#0F172A] hover:bg-sky-50'
           }`}
         >
           <LayoutDashboard className="w-3.5 h-3.5" />
@@ -98,7 +110,7 @@ export function UnifiedPortalBar({ compact = false }) {
   }
 
   return (
-    <div className="bg-white rounded-3xl border border-sky-200 p-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="mirror-card rounded-3xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div className="flex items-center gap-2 px-2">
         <ShieldCheck className="w-4 h-4 text-[#0284C7]" />
         <span className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">

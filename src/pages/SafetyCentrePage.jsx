@@ -98,7 +98,7 @@ export function SafetyCentrePage() {
           return (
             <div
               key={item.title}
-              className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm space-y-2.5"
+              className="mirror-card rounded-3xl p-6 shadow-sm space-y-2.5"
             >
               <div className="w-11 h-11 rounded-2xl bg-[#E0F2FE] text-[#0F172A] flex items-center justify-center">
                 <Icon className="w-5 h-5 text-[#EA580C]" />
@@ -111,7 +111,7 @@ export function SafetyCentrePage() {
       </div>
 
       {/* Report a Problem Form */}
-      <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 sm:p-8 max-w-2xl mx-auto space-y-5">
+      <div className="mirror-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto space-y-5">
         <div>
           <h2 className="font-display text-2xl font-bold text-[#0F172A]">
             Report a Safety Concern or Problem

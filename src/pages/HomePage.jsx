@@ -15,20 +15,17 @@ import {
   Users,
   UserCheck,
   PhoneCall,
-  Navigation,
   LayoutDashboard,
-  Palette,
 } from 'lucide-react';
-import { PaderuHeroIllustration } from '../components/PaderuIllustrations';
-import { calculateRouteMetrics, useApp } from '../context/AppContext';
+import { GsapScrollRide } from '../components/GsapScrollRide';
+import { PADERU_JOURNEY_FRAMES } from '../data/journeyFrames';
+import { useApp } from '../context/AppContext';
 import { TESTIMONIALS } from '../data/mockData';
 
 export function HomePage() {
   const {
     villages,
     routes,
-    fareConfig,
-    bookingDraft,
     updateBookingDraft,
     platformSettings,
     loginCustomer,
@@ -37,27 +34,12 @@ export function HomePage() {
     currentCustomer,
     currentDriver,
     isAdminAuthenticated,
-    uiTheme,
-    setUiTheme,
     t,
   } = useApp();
-  const isDeepHero = uiTheme === 'deep-navy';
   const navigate = useNavigate();
 
   const activeVillages = villages.filter((v) => v.active);
   const activeRoutes = routes.filter((r) => r.active);
-
-  const heroMetrics = calculateRouteMetrics(
-    bookingDraft.pickupVillageId,
-    bookingDraft.dropVillageId,
-    villages,
-    fareConfig,
-    {
-      rideType: bookingDraft.rideType,
-      tripMode: bookingDraft.tripMode,
-      isShared: bookingDraft.isShared,
-    }
-  );
 
   const handleQuickRouteBook = (route) => {
     updateBookingDraft({
@@ -71,251 +53,11 @@ export function HomePage() {
 
   return (
     <div className="space-y-16 pb-16">
-      {/* HERO SECTION */}
-      <section
-        className={`relative overflow-hidden transition-colors duration-300 ${
-          isDeepHero
-            ? 'bg-gradient-to-br from-[#020617] via-[#0F172A] to-[#0369A1] text-white'
-            : 'bg-gradient-to-br from-[#BAE6FD] via-[#E0F2FE] to-[#FEF3C7] text-[#0F172A]'
-        }`}
-      >
-        {/* Animated Atmospheric Paderu Background */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#F97316]/15 blur-3xl animate-pulse-soft" />
-          <div className="absolute -bottom-24 right-10 w-[28rem] h-[28rem] rounded-full bg-[#38BDF8]/25 blur-3xl animate-pulse-soft" />
-
-          {/* Twinkling lights */}
-          <span className="absolute top-14 left-[18%] w-2 h-2 rounded-full bg-[#F59E0B] animate-twinkle" />
-          <span className="absolute top-28 left-[42%] w-2 h-2 rounded-full bg-[#0284C7] animate-twinkle" style={{ animationDelay: '0.8s' }} />
-          <span className="absolute top-20 right-[12%] w-2 h-2 rounded-full bg-[#F97316] animate-twinkle" style={{ animationDelay: '1.3s' }} />
-          <span className="absolute bottom-28 left-[10%] w-2 h-2 rounded-full bg-[#38BDF8] animate-twinkle" style={{ animationDelay: '0.5s' }} />
-
-          {/* Layered Mountain Silhouettes & Animated Ghat Road */}
-          <svg
-            viewBox="0 0 1440 520"
-            className={`w-full h-full object-cover ${isDeepHero ? 'opacity-35' : 'opacity-45'}`}
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,375 Q220,235 470,325 T960,275 T1440,335 L1440,520 L0,520 Z"
-              fill={isDeepHero ? '#0284C7' : '#7DD3FC'}
-            />
-            <path
-              d="M0,420 Q320,305 680,385 T1440,330 L1440,520 L0,520 Z"
-              fill={isDeepHero ? '#1E293B' : '#0284C7'}
-              opacity={isDeepHero ? '0.45' : '0.18'}
-            />
-            <path
-              d="M0,462 Q360,370 740,432 T1440,395"
-              fill="none"
-              stroke={isDeepHero ? '#FBBF24' : '#EA580C'}
-              strokeWidth="3.5"
-              strokeDasharray="18 16"
-              className="animate-road-scroll"
-              opacity="0.65"
-            />
-          </svg>
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-          {/* UI Presentation Option Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
-            <div
-              className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full backdrop-blur-sm text-xs font-bold tracking-wide shadow-sm border ${
-                isDeepHero
-                  ? 'bg-white/10 border-amber-300/45 text-amber-300'
-                  : 'bg-[#0F172A] border-sky-400/50 text-amber-300'
-              }`}
-            >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400" />
-              </span>
-              <Mountain className="w-3.5 h-3.5" />
-              <span>{t.brandTagline}</span>
-            </div>
-
-            <div
-              className={`inline-flex items-center gap-1.5 p-1 rounded-2xl border backdrop-blur-sm text-xs font-bold ${
-                isDeepHero
-                  ? 'bg-white/10 border-white/20 text-white'
-                  : 'bg-white/85 border-[#BAE6FD] text-[#0F172A] shadow-sm'
-              }`}
-            >
-              <span className="px-2 inline-flex items-center gap-1 opacity-80">
-                <Palette className="w-3.5 h-3.5 text-[#EA580C]" />
-                {t.hero.uiPresentation}
-              </span>
-              {[
-                { id: 'light-blue', label: t.hero.bgLightBlue },
-                { id: 'soft-sky', label: t.hero.bgSoftSky },
-                { id: 'deep-navy', label: t.hero.bgNavy },
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setUiTheme(opt.id)}
-                  className={`px-2.5 py-1 rounded-xl transition cursor-pointer ${
-                    uiTheme === opt.id
-                      ? 'bg-[#EA580C] text-white shadow-sm'
-                      : isDeepHero
-                      ? 'hover:bg-white/15 text-sky-100'
-                      : 'hover:bg-[#E0F2FE] text-[#0F172A]'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Hero Text */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="space-y-3">
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight">
-                  {t.hero.titleStart}{' '}
-                  <span className={isDeepHero ? 'text-amber-400' : 'text-[#EA580C]'}>
-                    {t.hero.titleHighlight}
-                  </span>
-                </h1>
-                <p
-                  className={`text-lg sm:text-xl font-semibold ${
-                    isDeepHero ? 'text-sky-100' : 'text-[#0369A1]'
-                  }`}
-                >
-                  {t.hero.subtitle}
-                </p>
-                <p
-                  className={`text-base max-w-xl leading-relaxed ${
-                    isDeepHero ? 'text-sky-100/85' : 'text-[#334155]'
-                  }`}
-                >
-                  {t.hero.descPrefix}{' '}
-                  <strong className={isDeepHero ? 'text-white' : 'text-[#0F172A]'}>
-                    MANA RIDE
-                  </strong>
-                  . {t.hero.descSuffix}
-                </p>
-              </div>
-
-              {/* Rapido-style Instant Booking Card */}
-              <div className="bg-white/95 backdrop-blur-md text-[#0F172A] rounded-3xl p-4 sm:p-5 shadow-2xl ring-2 ring-[#38BDF8]/45 space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold text-[#0F172A]">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F97316] opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EA580C]" />
-                    </span>
-                    <Sparkles className="w-3.5 h-3.5 text-[#EA580C]" />
-                    {t.hero.quickEstimate}
-                  </span>
-                  <span className="text-[#0369A1] bg-sky-100 px-2.5 py-0.5 rounded-full">
-                    {heroMetrics.distanceKm} km • ~{heroMetrics.durationMin} mins
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div className="relative">
-                    <MapPin className="w-4 h-4 text-[#EA580C] absolute left-3 top-3" />
-                    <select
-                      aria-label="Pickup village"
-                      value={bookingDraft.pickupVillageId}
-                      onChange={(e) => {
-                        const v = activeVillages.find((item) => item.id === e.target.value);
-                        updateBookingDraft({
-                          pickupVillageId: e.target.value,
-                          pickupLocation: v?.landmarks?.[0] || v?.name || '',
-                        });
-                      }}
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-sky-200 bg-[#F0F9FF] text-xs font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
-                    >
-                      {activeVillages.map((v) => (
-                        <option key={v.id} value={v.id}>
-                          {t.hero.fromPrefix} {v.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="relative">
-                    <Navigation className="w-4 h-4 text-[#0284C7] absolute left-3 top-3" />
-                    <select
-                      aria-label="Drop village"
-                      value={bookingDraft.dropVillageId}
-                      onChange={(e) => {
-                        const v = activeVillages.find((item) => item.id === e.target.value);
-                        updateBookingDraft({
-                          dropVillageId: e.target.value,
-                          dropLocation: v?.landmarks?.[0] || v?.name || '',
-                        });
-                      }}
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-sky-200 bg-[#F0F9FF] text-xs font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
-                    >
-                      {activeVillages.map((v) => (
-                        <option key={v.id} value={v.id}>
-                          {t.hero.toPrefix} {v.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <div className="flex items-center gap-3 text-xs">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#F0F9FF] border border-sky-200 font-bold text-[#0F172A]">
-                      {t.hero.bikeLabel}: ₹{heroMetrics.bikeFare}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#F0F9FF] border border-sky-200 font-bold text-[#0F172A]">
-                      {t.hero.localCarrierLabel}: ₹{heroMetrics.localFare}
-                    </span>
-                  </div>
-                  <Link
-                    to="/book"
-                    className="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-md transition"
-                  >
-                    {t.hero.bookYourRide}
-                    <ArrowRight className="w-4 h-4 text-amber-200" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Primary & Secondary Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-1 text-sm">
-                <Link
-                  to="/driver/register"
-                  className="px-5 py-2.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md transition"
-                >
-                  <Bike className="w-4 h-4 text-amber-300" />
-                  {t.hero.becomeRider}
-                </Link>
-                <Link
-                  to="/customer/login"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 border border-sky-400/30 text-white font-semibold text-xs sm:text-sm transition"
-                >
-                  <UserCheck className="w-4 h-4 text-amber-400" />
-                  {t.hero.customerLogin}
-                </Link>
-                <Link
-                  to="/driver/login"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 border border-sky-400/30 text-white font-semibold text-xs sm:text-sm transition"
-                >
-                  <Bike className="w-4 h-4 text-sky-400" />
-                  {t.hero.driverLogin}
-                </Link>
-              </div>
-            </div>
-
-            {/* Hero Illustration */}
-            <div className="lg:col-span-6">
-              <PaderuHeroIllustration />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* GSAP SCROLLTRIGGER CINEMATIC WALK -> SEAT -> RIDE HERO */}
+      <GsapScrollRide />
 
       {/* 3 DASHBOARDS — ONE WEBSITE SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-10 reveal-3d">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
@@ -330,8 +72,8 @@ export function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 cards-3d-group">
+          <div className="mirror-card tilt-card card-3d-item rounded-3xl p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <div className="w-11 h-11 rounded-2xl bg-amber-100 text-[#0F172A] flex items-center justify-center">
                 <UserCheck className="w-6 h-6" />
@@ -355,7 +97,7 @@ export function HomePage() {
             </button>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div className="mirror-card tilt-card card-3d-item rounded-3xl p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <div className="w-11 h-11 rounded-2xl bg-[#0F172A] text-[#FBBF24] flex items-center justify-center">
                 <Bike className="w-6 h-6" />
@@ -379,7 +121,7 @@ export function HomePage() {
             </button>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div className="mirror-card tilt-card card-3d-item rounded-3xl p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <div className="w-11 h-11 rounded-2xl bg-[#E0F2FE] text-[#0F172A] flex items-center justify-center">
                 <LayoutDashboard className="w-6 h-6" />
@@ -406,8 +148,78 @@ export function HomePage() {
       </section>
 
       {/* SERVICE AREA & APPROVED VILLAGES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl border border-[#BAE6FD] p-6 sm:p-8 shadow-sm">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-10 reveal-3d">
+        <div className="mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+                REAL PADERU SCENIC GALLERY • GSAP 3D PARALLAX
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">
+                Every Curve Across Alluri Seetha Rama Raju District
+              </h2>
+            </div>
+            <Link
+              to="/book"
+              className="text-sm font-bold text-[#0284C7] hover:text-[#0F172A] inline-flex items-center gap-1"
+            >
+              Start Any Route
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 cards-3d-group">
+            {[
+              PADERU_JOURNEY_FRAMES[0],
+              PADERU_JOURNEY_FRAMES[2],
+              PADERU_JOURNEY_FRAMES[5],
+              PADERU_JOURNEY_FRAMES[9],
+            ].map((item) => (
+              <div
+                key={item.chapter}
+                onClick={() => {
+                  updateBookingDraft({
+                    pickupVillageId: 'v-1',
+                    pickupLocation: 'Paderu Town Bus Stand',
+                    dropVillageId: item.villageId,
+                    dropLocation: item.location,
+                    rideType: 'bike',
+                  });
+                  navigate('/book');
+                }}
+                className="group mirror-card tilt-card card-3d-item rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between"
+              >
+                <div className="relative h-48 overflow-hidden bg-[#0F172A]">
+                  <img
+                    src={item.src}
+                    alt={item.location}
+                    className="parallax-img w-full h-[115%] object-cover group-hover:scale-105 transition duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-transparent to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#F97316] text-white text-[10px] font-extrabold uppercase tracking-wider shadow">
+                    {item.tag}
+                  </span>
+                  <span className="absolute bottom-3 left-3 text-white font-display font-bold text-base">
+                    {item.location}
+                  </span>
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                  <p className="text-xs text-[#475569] leading-relaxed">{item.desc}</p>
+                  <div className="flex items-center justify-between pt-2 border-t border-[#E0F2FE] text-xs font-bold text-[#0F172A]">
+                    <span className="text-[#EA580C]">{item.km} from Hub</span>
+                    <span className="inline-flex items-center gap-1 group-hover:text-[#0284C7]">
+                      Ride Now <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-10 reveal-3d">
+        <div className="mirror-card rounded-3xl p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#EA580C] mb-1">
@@ -441,7 +253,7 @@ export function HomePage() {
                   });
                   navigate('/book');
                 }}
-                className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#0F172A] border border-[#BAE6FD] hover:border-[#0F172A] text-sm font-medium text-[#0F172A] hover:text-white transition cursor-pointer"
+                className="group mirror-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-xl hover:!bg-[#0F172A] hover:!border-[#0F172A] text-sm font-medium text-[#0F172A] hover:text-white transition cursor-pointer"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#EA580C] group-hover:text-[#FBBF24]" />
                 <span>{village.name}</span>
@@ -455,7 +267,7 @@ export function HomePage() {
       </section>
 
       {/* POPULAR DESTINATIONS & LOCAL ROUTES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-10 reveal-3d">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
@@ -474,11 +286,11 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 cards-3d-group">
           {activeRoutes.map((route) => (
             <div
               key={route.id}
-              className="bg-white rounded-3xl border border-[#BAE6FD] p-5 shadow-sm hover:shadow-md hover:border-[#F97316] transition flex flex-col justify-between"
+              className="mirror-card tilt-card card-3d-item rounded-3xl p-5 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -522,8 +334,8 @@ export function HomePage() {
       </section>
 
       {/* UNIQUE LOCAL FEATURES */}
-      <section className="bg-[#0F172A] text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#0F172A] text-white py-14 reveal-3d">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-10">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FBBF24]">
               <Sparkles className="w-4 h-4" />
@@ -537,7 +349,7 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 cards-3d-group">
             {[
               {
                 icon: Mountain,
@@ -574,7 +386,7 @@ export function HomePage() {
               return (
                 <div
                   key={feat.title}
-                  className="bg-[#1E293B]/75 border border-white/10 rounded-3xl p-6 hover:border-[#FBBF24]/50 transition"
+                  className="tilt-card card-3d-item bg-[#1E293B]/75 border border-white/10 rounded-3xl p-6 hover:border-[#FBBF24]/50 transition"
                 >
                   <div className="w-11 h-11 rounded-2xl bg-[#FBBF24]/15 text-[#FBBF24] flex items-center justify-center mb-4">
                     <Icon className="w-6 h-6" />
@@ -591,7 +403,7 @@ export function HomePage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-10 reveal-3d">
         <div className="text-center max-w-xl mx-auto mb-10">
           <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
             {t.home.howEyebrow}
@@ -601,7 +413,7 @@ export function HomePage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 cards-3d-group">
           {[
             {
               step: '01',
@@ -626,7 +438,7 @@ export function HomePage() {
           ].map((item) => (
             <div
               key={item.step}
-              className="bg-white rounded-3xl border border-[#BAE6FD] p-6 relative overflow-hidden"
+              className="mirror-card tilt-card card-3d-item rounded-3xl p-6"
             >
               <span className="font-display text-4xl font-extrabold text-[#FBBF24]/50">
                 {item.step}
@@ -641,8 +453,8 @@ export function HomePage() {
       </section>
 
       {/* SAFETY & TRUST */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-[#E0F2FE] to-[#F8FAFC] rounded-3xl border border-[#BAE6FD] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-10 reveal-3d">
+        <div className="mirror-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0284C7]">
               <ShieldCheck className="w-4 h-4 text-[#EA580C]" />
@@ -685,25 +497,25 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
-            <div className="bg-white rounded-2xl p-5 border border-[#BAE6FD] shadow-sm">
+            <div className="mirror-card rounded-2xl p-5">
               <p className="text-3xl font-extrabold text-[#0F172A]">100%</p>
               <p className="text-xs font-semibold text-[#475569] mt-1">
                 Admin-approved local riders
               </p>
             </div>
-            <div className="bg-white rounded-2xl p-5 border border-[#BAE6FD] shadow-sm">
+            <div className="mirror-card rounded-2xl p-5">
               <p className="text-3xl font-extrabold text-[#EA580C]">OTP</p>
               <p className="text-xs font-semibold text-[#475569] mt-1">
                 Ride start verification PIN
               </p>
             </div>
-            <div className="bg-white rounded-2xl p-5 border border-[#BAE6FD] shadow-sm">
+            <div className="mirror-card rounded-2xl p-5">
               <p className="text-3xl font-extrabold text-[#0F172A]">SOS</p>
               <p className="text-xs font-semibold text-[#475569] mt-1">
                 Instant Paderu safety desk alert
               </p>
             </div>
-            <div className="bg-white rounded-2xl p-5 border border-[#BAE6FD] shadow-sm">
+            <div className="mirror-card rounded-2xl p-5">
               <p className="text-3xl font-extrabold text-[#EA580C]">4.8★</p>
               <p className="text-xs font-semibold text-[#475569] mt-1">
                 Community passenger rating
@@ -714,7 +526,7 @@ export function HomePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-10 reveal-3d">
         <div className="text-center max-w-xl mx-auto mb-8">
           <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
             {t.home.voicesEyebrow}
@@ -724,11 +536,11 @@ export function HomePage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 cards-3d-group">
           {TESTIMONIALS.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-3xl border border-[#BAE6FD] p-6 shadow-sm flex flex-col justify-between"
+              className="mirror-card tilt-card card-3d-item rounded-3xl p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-1 text-amber-500 mb-3">
